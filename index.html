@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Hiring - Work-from-Home Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9fafc;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #3498db, #2ecc71);
+      text-align: center;
+      padding: 50px 20px 30px;
+      color: white;
+    }
+    header img {
+      max-width: 160px;
+      margin-bottom: 15px;
+    }
+    header h1 {
+      font-size: 2.2em;
+      margin: 10px 0 5px;
+    }
+    header p {
+      font-size: 1.1em;
+      margin: 0;
+    }
+    main {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      width: 100%;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+      background: #dff0d8;
+      color: #3c763d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="A_promotional_digital_graphic_design_advertisement.png" alt="Students Hiring Logo">
+    <h1>💻 Flexible Work-from-Home Jobs for Students</h1>
+    <p>Apply now and start your remote career</p>
+  </header>
+  <main>
+    <h2>Application Form</h2>
+    <form id="applicationForm" action="https://formspree.io/f/mblzywad" method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">Phone Number (+1)</label>
+      <input type="tel" id="phone" name="phone" pattern="\+1[0-9]{10}" placeholder="+1XXXXXXXXXX" required>
+
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="18" required>
+
+      <label for="country">Country</label>
+      <input type="text" id="country" name="country" placeholder="United States or Canada" required>
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" required>
+
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" required>
+
+      <label for="bank">Do you have a bank account?</label>
+      <select id="bank" name="bank" required>
+        <option value="">Select...</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="credit">Do you have a credit card?</label>
+      <select id="credit" name="credit" required>
+        <option value="">Select...</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="education">Highest Level of Education</label>
+      <select id="education" name="education" required>
+        <option value="">Select...</option>
+        <option value="High School">High School</option>
+        <option value="College">College</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+      </select>
+
+      <label for="status">Employment Status</label>
+      <select id="status" name="status" required>
+        <option value="">Select...</option>
+        <option value="Student">Student</option>
+        <option value="Employed">Employed</option>
+        <option value="Unemployed">Unemployed</option>
+        <option value="Freelancer">Freelancer</option>
+      </select>
+
+      <label for="skills">Skills</label>
+      <textarea id="skills" name="skills" placeholder="List your relevant skills..."></textarea>
+
+      <label for="motivation">Why do you want this job?</label>
+      <textarea id="motivation" name="motivation" placeholder="Write a short motivation..."></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+    <div class="success-message" id="successMessage">✅ Thank you! Your application has been submitted successfully.</div>
+  </main>
+
+  <script>
+    const form = document.getElementById('applicationForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      const formData = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          form.reset();
+          successMessage.style.display = 'block';
+        } else {
+          alert('There was a problem submitting your form. Please try again.');
+        }
+      } catch (error) {
+        alert('Error submitting form.');
+      }
+    });
+  </script>
+</body>
+</html>
